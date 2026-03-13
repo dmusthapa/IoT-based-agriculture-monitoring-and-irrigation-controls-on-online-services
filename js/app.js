@@ -3,23 +3,25 @@ document.addEventListener('DOMContentLoaded', () => {
     checkAuth();
     setupNavigation();
 
+    const path = window.location.pathname;
     // Page specific initializers
-    if (window.location.pathname.includes('admin-dashboard.html')) {
+    if (path.includes('admin-dashboard')) {
         initAdminDashboard();
-    } else if (window.location.pathname.includes('dashboard.html')) {
+    } else if (path.includes('dashboard')) {
         initDashboard();
-    } else if (window.location.pathname.includes('advisory.html')) {
+    } else if (path.includes('advisory')) {
         initAdvisory();
-    } else if (window.location.pathname.includes('admin-equipment.html')) {
+    } else if (path.includes('admin-equipment')) {
         initAdminEquipment();
-    } else if (window.location.pathname.includes('equipment.html')) {
+    } else if (path.includes('equipment')) {
         initEquipment();
     }
 });
 
 function checkAuth() {
     const user = localStorage.getItem('agriUser');
-    const isAuthPage = window.location.pathname.includes('index.html') || window.location.pathname.includes('signup.html');
+    const path = window.location.pathname;
+    const isAuthPage = path.includes('index') || path.includes('signup') || path === '/' || path.endsWith('/');
 
     if (!user && !isAuthPage) {
         window.location.href = 'index.html';
@@ -35,7 +37,7 @@ function checkAuth() {
     // Role Guard
     if (user && !isAuthPage) {
         const userData = JSON.parse(user);
-        const isAdminPage = window.location.pathname.includes('admin-dashboard.html') || window.location.pathname.includes('admin-equipment.html');
+        const isAdminPage = path.includes('admin-dashboard') || path.includes('admin-equipment');
 
         if (userData.role === 'admin' && !isAdminPage && !isAuthPage) {
             window.location.href = 'admin-dashboard.html'; // Admin shouldn't see farmer generic dashboard
