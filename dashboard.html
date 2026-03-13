@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AgriIoT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="sprout"></i> AgriIoT
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link active">
+                        <i data-lucide="layout-dashboard"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="advisory.html" class="nav-link">
+                        <i data-lucide="book-open"></i> Crop Advisory
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="equipment.html" class="nav-link">
+                        <i data-lucide="tractor"></i> Equipment
+                    </a>
+                </li>
+            </ul>
+            <div class="nav-item">
+                <a href="#" id="logout-btn" class="nav-link" style="color: var(--danger);">
+                    <i data-lucide="log-out"></i> Sign Out
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <div class="welcome-text">
+                    <h1>Real-time Monitoring</h1>
+                    <p>Live data from Sensor Node #102</p>
+                </div>
+                <div class="user-profile" onclick="openProfileModal()">
+                    <div
+                        style="width: 35px; height: 35px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                        JD</div>
+                    <span id="username-display">Loading...</span>
+                </div>
+            </header>
+
+            <!-- Admin Alerts -->
+            <div id="farmer-alerts-container" style="margin-bottom: 1.5rem;">
+                <!-- Alerts dynamically injected here -->
+            </div>
+
+            <!-- Live Sensors -->
+            <div class="dashboard-grid">
+                <!-- Soil Moisture -->
+                <div class="card" style="cursor: pointer; transition: transform 0.2s;" onclick="toggleChartDataset(0)"
+                    onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'"
+                    title="Click to show/hide on graph">
+                    <div class="card-header">
+                        <span class="card-title">Soil Moisture</span>
+                        <i data-lucide="droplets" style="color: var(--secondary);"></i>
+                    </div>
+                    <div class="sensor-value"><span id="soil-moisture">--</span><span class="sensor-unit">%</span></div>
+                    <span class="status-badge status-optimal">Calibrating...</span>
+                </div>
+
+                <!-- Temperature -->
+                <div class="card" style="cursor: pointer; transition: transform 0.2s;" onclick="toggleChartDataset(1)"
+                    onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'"
+                    title="Click to show/hide on graph">
+                    <div class="card-header">
+                        <span class="card-title">Ambient Temp</span>
+                        <i data-lucide="thermometer" style="color: var(--accent);"></i>
+                    </div>
+                    <div class="sensor-value"><span id="temp">--</span><span class="sensor-unit">°C</span></div>
+                    <span class="status-badge status-optimal">Normal</span>
+                </div>
+
+                <!-- Humidity -->
+                <div class="card" style="cursor: pointer; transition: transform 0.2s;" onclick="toggleChartDataset(2)"
+                    onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'"
+                    title="Click to show/hide on graph">
+                    <div class="card-header">
+                        <span class="card-title">Humidity</span>
+                        <i data-lucide="cloud" style="color: var(--primary);"></i>
+                    </div>
+                    <div class="sensor-value"><span id="humidity">--</span><span class="sensor-unit">%</span></div>
+                    <span class="status-badge status-optimal">Optimal</span>
+                </div>
+
+                <!-- Weather API -->
+                <div class="card" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white;">
+                    <div class="card-header">
+                        <span class="card-title" style="color: white;">Local Weather</span>
+                        <i id="weather-icon" data-lucide="sun" style="color: #fcd34d;"></i>
+                    </div>
+                    <div class="sensor-value" style="color: white;"><span id="weather-temp">--</span><span
+                            class="sensor-unit" style="color: rgba(255,255,255,0.7);">°C</span></div>
+                    <p id="weather-desc">Loading...</p>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-container">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Live Moisture, Temp & Humidity Trends</span>
+                    </div>
+                    <canvas id="mainChart"></canvas>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">System Status</span>
+                    </div>
+                    <ul style="list-style: none; margin-top: 1rem;">
+                        <li
+                            style="display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid #f3f4f6;">
+                            <span>Sensor Connection</span>
+                            <span class="status-badge status-optimal">Online</span>
+                        </li>
+                        <li
+                            style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid #f3f4f6;">
+                            <span>Water Pump</span>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <span id="pump-status-text" class="status-badge"
+                                    style="background: #e5e7eb; color: #4b5563;">Off</span>
+                                <label class="switch"
+                                    style="position: relative; display: inline-block; width: 40px; height: 20px;">
+                                    <input type="checkbox" id="pump-toggle" style="opacity: 0; width: 0; height: 0;">
+                                    <span class="slider round"
+                                        style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 20px;"></span>
+                                </label>
+                            </div>
+                        </li>
+                        <li
+                            style="display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid #f3f4f6;">
+                            <span>Last Sync</span>
+                            <span style="color: #6b7280; font-size: 0.9rem;">Just now</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Report Issue Section -->
+            <div class="card"
+                style="margin-top: 1.5rem; border: 1px solid var(--danger); box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.1);">
+                <div class="card-header">
+                    <span class="card-title" style="color: var(--danger);">Report an Issue</span>
+                    <i data-lucide="alert-triangle" style="color: var(--danger);"></i>
+                </div>
+                <p style="font-size: 0.9rem; color: #6b7280; margin-bottom: 1rem;">Have a problem with pests, equipment,
+                    or irrigation? Report it to the admin directly.</p>
+                <form id="report-issue-form" class="advisory-form" style="grid-template-columns: 1fr 1fr;">
+                    <div class="form-group">
+                        <label class="form-label">Issue Type</label>
+                        <select id="issue-type" class="form-input" required>
+                            <option value="">Select issue...</option>
+                            <option value="Pest Sighting">Pest Sighting</option>
+                            <option value="Equipment Failure">Equipment Failure</option>
+                            <option value="Irrigation Problem">Irrigation Problem</option>
+                            <option value="Crop Health">Crop Health Concern</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Affected Field/Area</label>
+                        <input type="text" id="issue-field" class="form-input" placeholder="e.g. Field A1, Pump 2"
+                            required>
+                    </div>
+
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label class="form-label">Description</label>
+                        <textarea id="issue-desc" class="form-input" rows="3"
+                            placeholder="Describe the issue in detail..." required></textarea>
+                    </div>
+
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <button type="submit" class="btn-primary"
+                            style="background-color: var(--danger); width: auto;">Submit Report</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Profile Modal (Read-Only) -->
+            <div id="profile-modal" class="modal-overlay hidden">
+                <div class="modal-content fade-in">
+                    <div class="modal-header">
+                        <h2>My Profile</h2>
+                        <button class="modal-close" onclick="closeProfileModal()">&times;</button>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Name</label>
+                        <div id="profile-name"
+                            style="padding: 0.75rem; background: #f3f4f6; border-radius: 0.5rem; color: #4b5563;"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <div id="profile-email"
+                            style="padding: 0.75rem; background: #f3f4f6; border-radius: 0.5rem; color: #4b5563;"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone</label>
+                        <div id="profile-phone"
+                            style="padding: 0.75rem; background: #f3f4f6; border-radius: 0.5rem; color: #4b5563;"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">City</label>
+                        <div id="profile-city"
+                            style="padding: 0.75rem; background: #f3f4f6; border-radius: 0.5rem; color: #4b5563;"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/data.js?v=2"></script>
+    <script src="js/app.js?v=2"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

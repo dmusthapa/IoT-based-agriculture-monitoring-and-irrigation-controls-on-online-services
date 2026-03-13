@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AgriIoT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Admin specific styles overriding/extending style.css */
+        :root {
+            --primary: #4f46e5;
+            /* Indigo */
+            --primary-dark: #3730a3;
+            --primary-light: #e0e7ff;
+        }
+
+        .admin-sidebar {
+            background-color: var(--primary-dark);
+            color: white;
+        }
+
+        .admin-sidebar .nav-link {
+            color: #c7d2fe;
+        }
+
+        .admin-sidebar .nav-link:hover,
+        .admin-sidebar .nav-link.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .admin-sidebar .logo {
+            color: white;
+        }
+
+        .issue-card {
+            border-left: 4px solid var(--danger);
+            padding: 1rem;
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1rem;
+        }
+
+        .issue-card.resolved {
+            border-left-color: var(--status-optimal);
+            opacity: 0.7;
+        }
+
+        .task-card {
+            border-left: 4px solid var(--warning);
+            padding: 1rem;
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .task-card.overdue {
+            border-left-color: var(--danger);
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar admin-sidebar">
+            <div class="logo">
+                <i data-lucide="shield-check"></i> Admin Portal
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a href="admin-dashboard.html" class="nav-link">
+                        <i data-lucide="layout-dashboard"></i> Overview
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="admin-equipment.html" class="nav-link active">
+                        <i data-lucide="tractor"></i> Rentals
+                    </a>
+                </li>
+            </ul>
+            <div class="nav-item" style="margin-top: auto; padding-bottom: 2rem;">
+                <a href="#" id="logout-btn" class="nav-link" style="color: #fca5a5;">
+                    <i data-lucide="log-out"></i> Sign Out
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <div class="welcome-text">
+                    <h1>Rental Management</h1>
+                    <p>Review and process farmer equipment requests</p>
+                </div>
+                <div class="user-profile">
+                    <div
+                        style="width: 35px; height: 35px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                        AD</div>
+                    <span id="username-display">Loading...</span>
+                </div>
+            </header>
+
+            <!-- Equipment Requests Management -->
+            <div class="card" style="margin-top: 1.5rem; margin-bottom: 2rem; display: flex; flex-direction: column;">
+                <div class="card-header"
+                    style="border-bottom: 1px solid #e2e8f0; margin-bottom: 1rem; padding-bottom: 1rem;">
+                    <span class="card-title" style="font-size: 1.1rem;">Pending Rental Requests</span>
+                    <i data-lucide="tractor" style="color: var(--primary);"></i>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                        <thead>
+                            <tr style="background-color: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+                                <th style="padding: 0.75rem; font-weight: 600; color: #4b5563; font-size: 0.85rem;">
+                                    Farmer</th>
+                                <th style="padding: 0.75rem; font-weight: 600; color: #4b5563; font-size: 0.85rem;">
+                                    Equipment</th>
+                                <th style="padding: 0.75rem; font-weight: 600; color: #4b5563; font-size: 0.85rem;">
+                                    Message/Notes</th>
+                                <th style="padding: 0.75rem; font-weight: 600; color: #4b5563; font-size: 0.85rem;">
+                                    Duration</th>
+                                <th style="padding: 0.75rem; font-weight: 600; color: #4b5563; font-size: 0.85rem;">
+                                    Date Requested</th>
+                                <th
+                                    style="padding: 0.75rem; font-weight: 600; color: #4b5563; font-size: 0.85rem; text-align: right;">
+                                    Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="equipment-requests-body">
+                            <!-- Requests dynamically injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="js/data.js?v=2"></script>
+    <script src="js/app.js?v=2"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

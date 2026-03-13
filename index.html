@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriIoT - Secure Login</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-box fade-in">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h1
+                    style="color: var(--primary-dark); display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-size: 2rem;">
+                    <i data-lucide="sprout"></i> AgriIoT
+                </h1>
+                <p style="color: #6b7280; margin-top: 0.5rem;">Smart Agriculture Monitoring</p>
+            </div>
+
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label class="form-label" style="font-weight: 600;">Sign in as</label>
+                    <div style="display: flex; gap: 1rem; padding: 0.5rem; background: #f3f4f6; border-radius: 0.5rem;">
+                        <label
+                            style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; flex: 1; padding: 0.5rem; justify-content: center; background: white; border-radius: 0.375rem; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
+                            <input type="radio" name="role" value="farmer" onchange="toggleLoginFields()" checked>
+                            <i data-lucide="tractor" style="width: 16px; height: 16px;"></i> Farmer
+                        </label>
+                        <label
+                            style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; flex: 1; padding: 0.5rem; justify-content: center;">
+                            <input type="radio" name="role" value="admin" onchange="toggleLoginFields()">
+                            <i data-lucide="shield" style="width: 16px; height: 16px;"></i> Admin
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Farmer Specific Fields -->
+                <div id="farmer-fields">
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" id="email" class="form-input" placeholder="farmer@agri.com" required>
+                    </div>
+                </div>
+
+                <!-- Admin Specific Fields -->
+                <div id="admin-fields" style="display: none;">
+                    <div class="form-group">
+                        <label class="form-label">Admin Name</label>
+                        <input type="text" id="admin-name" class="form-input" placeholder="Farm Administrator"
+                            value="Farm Administrator">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="password" class="form-input" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn-primary">Sign In to Dashboard</button>
+            </form>
+
+            <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: #6b7280;">
+                No hardware connected? <span style="color: var(--primary);">Simulation Mode Active</span><br><br>
+                Don't have an account? <a href="signup.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Sign Up</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="js/data.js?v=2"></script>
+    <script src="js/app.js?v=2"></script>
+    <script>
+        lucide.createIcons();
+
+        function toggleLoginFields() {
+            const role = document.querySelector('input[name="role"]:checked').value;
+            const farmerFields = document.getElementById('farmer-fields');
+            const adminFields = document.getElementById('admin-fields');
+            const passwordField = document.getElementById('password');
+            const farmerEmail = document.getElementById('email');
+
+            if (role === 'admin') {
+                farmerFields.style.display = 'none';
+                adminFields.style.display = 'block';
+                passwordField.value = 'admin123';
+                farmerEmail.removeAttribute('required');
+            } else {
+                farmerFields.style.display = 'block';
+                adminFields.style.display = 'none';
+                passwordField.value = '';
+                farmerEmail.setAttribute('required', 'required');
+            }
+        }
+    </script>
+</body>
+
+</html>

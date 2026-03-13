@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriIoT - Sign Up</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-box fade-in">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h1
+                    style="color: var(--primary-dark); display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-size: 2rem;">
+                    <i data-lucide="sprout"></i> AgriIoT
+                </h1>
+                <p style="color: #6b7280; margin-top: 0.5rem;">Create Farmer Account</p>
+            </div>
+
+            <form onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label class="form-label">Name</label>
+                    <input type="text" id="signup-name" class="form-input" placeholder="Your Name" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="signup-email" class="form-input" placeholder="farmer@agri.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" id="signup-phone" class="form-input" placeholder="+1 (555) 000-0000" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">City</label>
+                    <input type="text" id="signup-city" class="form-input" placeholder="Springfield" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Acres</label>
+                    <input type="number" id="signup-acres" class="form-input" placeholder="e.g. 50" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="signup-password" class="form-input" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn-primary" style="margin-bottom: 1rem;">Sign Up</button>
+            </form>
+
+            <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem; color: #6b7280;">
+                Already have an account? <a href="index.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">Sign In</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="js/data.js?v=2"></script>
+    <script src="js/app.js?v=2"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

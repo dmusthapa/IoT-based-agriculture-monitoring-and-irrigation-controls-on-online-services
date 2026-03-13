@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Advisory - AgriIoT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="sprout"></i> AgriIoT
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i data-lucide="layout-dashboard"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="advisory.html" class="nav-link active">
+                        <i data-lucide="book-open"></i> Crop Advisory
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="equipment.html" class="nav-link">
+                        <i data-lucide="tractor"></i> Equipment
+                    </a>
+                </li>
+            </ul>
+            <div class="nav-item">
+                <a href="#" id="logout-btn" class="nav-link" style="color: var(--danger);">
+                    <i data-lucide="log-out"></i> Sign Out
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <div class="welcome-text">
+                    <h1>Smart Crop Advisor</h1>
+                    <p>Get AI-powered recommendations for maximum profit</p>
+                </div>
+                <div class="user-profile">
+                    <div
+                        style="width: 35px; height: 35px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                        JD</div>
+                    <span id="username-display">Loading...</span>
+                </div>
+            </header>
+
+            <div class="card" style="margin-bottom: 2rem;">
+                <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--primary-dark);">
+                    Find the Best Crop</h2>
+                <form id="crop-advisor-form" class="advisory-form">
+                    <div class="form-group">
+                        <label class="form-label">Current Season</label>
+                        <select id="season" class="form-input">
+                            <option value="Winter">Winter (Rabi)</option>
+                            <option value="Summer">Summer</option>
+                            <option value="Monsoon">Monsoon (Kharif)</option>
+                            <option value="All Year">All Year</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Soil Type</label>
+                        <select id="soil" class="form-input">
+                            <option value="Loamy">Loamy Soil</option>
+                            <option value="Clay">Clay Soil</option>
+                            <option value="Sandy Loam">Sandy Loam</option>
+                            <option value="Black Soil">Black Cotton Soil</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="display: flex; align-items: flex-end;">
+                        <button type="submit" class="btn-primary">
+                            <i data-lucide="search"
+                                style="height: 18px; width: 18px; display: inline-block; vertical-align: middle; margin-right: 5px;"></i>
+                            Analyze Profitability
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="advisory-results" class="crop-list">
+                <!-- Results will appear here -->
+                <div class="col-span-full text-center text-gray-500"
+                    style="grid-column: 1/-1; text-align: center; padding: 2rem; color: #6b7280;">
+                    Select your season and soil type above to see recommendations.
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="js/data.js?v=2"></script>
+    <script src="js/app.js?v=2"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
